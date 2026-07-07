@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/header') %>
+
+<div class="container section">
+  <div class="admin-layout">
+    <%- include('_sidebar', { active: 'dashboard' }) %>
+    <div>
+      <div class="section-head"><h2>Dasbor Admin</h2></div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num"><%= stats.totalProducts %></div><div class="label">Total Produk</div></div>
+        <div class="stat-card"><div class="num"><%= stats.totalOrders %></div><div class="label">Total Pesanan</div></div>
+        <div class="stat-card"><div class="num"><%= stats.totalUsers %></div><div class="label">Total Pengguna</div></div>
+        <div class="stat-card"><div class="num">Rp <%= stats.revenue.toLocaleString('id-ID') %></div><div class="label">Total Pendapatan</div></div>
+        <div class="stat-card"><div class="num" style="color:var(--clay);"><%= stats.lowStock %></div><div class="label">Stok Menipis (≤5)</div></div>
+      </div>
+
+      <div class="section-head"><h2>Pesanan Terbaru</h2><a href="/admin/pesanan" class="muted" style="text-decoration:underline;">Lihat semua</a></div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>ID</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Tanggal</th></tr></thead>
+          <tbody>
+            <% recentOrders.forEach(o => { %>
+            <tr>
+              <td>#<%= o.id.slice(0,8).toUpperCase() %></td>
+              <td><%= o.user ? o.user.name : '-' %></td>
+              <td>Rp <%= o.total.toLocaleString('id-ID') %></td>
+              <td><%= o.status %></td>
+              <td><%= new Date(o.created_at).toLocaleDateString('id-ID') %></td>
+            </tr>
+            <% }) %>
+            <% if (recentOrders.length === 0) { %><tr><td colspan="5" style="text-align:center;color:var(--ink-soft);">Belum ada pesanan.</td></tr><% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/header') %>
+
+<div class="container section">
+  <div class="admin-layout">
+    <%- include('_sidebar', { active: 'produk' }) %>
+    <div>
+      <div class="section-head"><h2><%= product ? 'Edit Produk' : 'Tambah Produk Baru' %></h2></div>
+      <div class="card-form" style="max-width:560px;">
+        <form action="<%= product ? '/admin/produk/'+product.id+'/edit' : '/admin/produk/baru' %>" method="POST">
+          <div class="form-group">
+            <label for="name">Nama Produk</label>
+            <input type="text" id="name" name="name" value="<%= product ? product.name : '' %>" required>
+          </div>
+          <div class="form-group">
+            <label for="category_id">Kategori</label>
+            <select id="category_id" name="category_id" required>
+              <% categories.forEach(c => { %>
+                <option value="<%= c.id %>" <%= product && product.category_id===c.id ? 'selected':'' %>><%= c.icon %> <%= c.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="price">Harga (Rp)</label>
+            <input type="number" id="price" name="price" value="<%= product ? product.price : '' %>" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="stock">Stok</label>
+            <input type="number" id="stock" name="stock" value="<%= product ? product.stock : 0 %>" min="0">
+          </div>
+          <div class="form-group">
+            <label for="emoji">Ikon (emoji)</label>
+            <input type="text" id="emoji" name="emoji" value="<%= product ? product.emoji : '🌿' %>" maxlength="4">
+          </div>
+          <div class="form-group">
+            <label for="desc">Deskripsi</label>
+            <textarea id="desc" name="desc"><%= product ? product.desc : '' %></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit"><%= product ? 'Simpan Perubahan' : 'Tambah Produk' %></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+</body>
+</html>

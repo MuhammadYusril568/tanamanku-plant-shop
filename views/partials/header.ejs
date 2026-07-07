@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><span class="leaf">🌿</span> TanamanKu</a>
+    <nav class="nav-links">
+      <a href="/">Katalog</a>
+      <% if (currentUser) { %>
+        <a href="/pesanan">Pesanan Saya</a>
+        <a class="nav-cart" href="/keranjang">Keranjang<% if (typeof cartCount !== 'undefined' && cartCount > 0) { %><span class="badge"><%= cartCount %></span><% } %></a>
+        <% if (currentUser.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+        <span class="nav-user">Hai, <%= currentUser.name.split(' ')[0] %></span>
+        <form action="/logout" method="POST" style="display:inline">
+          <button class="btn-nav" type="submit">Keluar</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Masuk</a>
+        <a class="btn-nav" href="/register">Daftar</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<% if (messages && (messages.success.length || messages.error.length)) { %>
+  <div class="flash">
+    <% messages.success.forEach(m => { %><div class="flash-item flash-success"><%= m %></div><% }) %>
+    <% messages.error.forEach(m => { %><div class="flash-item flash-error"><%= m %></div><% }) %>
+  </div>
+<% } %>

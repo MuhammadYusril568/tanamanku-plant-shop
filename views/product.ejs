@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<div class="container section">
+  <div class="product-hero">
+    <div class="product-image"><%= product.emoji %></div>
+    <div class="product-info">
+      <span class="cat-label"><%= category ? category.name : '' %></span>
+      <h1><%= product.name %></h1>
+      <div class="stars">
+        <% if (reviews.length > 0) { %>
+          ★★★★★ <%= avg.toFixed(1) %> / 5 &middot; <%= reviews.length %> ulasan
+        <% } else { %>
+          <span style="color:var(--ink-soft);">Belum ada ulasan</span>
+        <% } %>
+      </div>
+      <div class="price-tag">Rp <%= product.price.toLocaleString('id-ID') %></div>
+      <p><%= product.desc %></p>
+      <p style="font-size:.88rem; color:var(--ink-soft);">
+        <%= product.stock > 0 ? `✅ Stok tersedia: ${product.stock}` : '❌ Stok habis' %>
+      </p>
+
+      <% if (product.stock > 0) { %>
+        <form class="qty-form" action="/keranjang/tambah" method="POST">
+          <input type="hidden" name="product_id" value="<%= product.id %>">
+          <input class="qty-input" type="number" name="qty" value="1" min="1" max="<%= product.stock %>">
+          <button class="btn btn-primary" type="submit">🛒 Tambah ke Keranjang</button>
+        </form>
+      <% } else { %>
+        <button class="btn btn-outline" disabled style="margin-top:20px;opacity:.5;">Stok Habis</button>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (related.length > 0) { %>
+  <div class="section-head"><h2>Tanaman Serupa</h2></div>
+  <div class="grid" style="margin-bottom:40px;">
+    <% related.forEach(p => { %>
+      <a class="tag-card" href="/produk/<%= p.slug %>" style="display:block;">
+        <div class="tag-hole"></div>
+        <div class="tag-emoji"><%= p.emoji %></div>
+        <h3><%= p.name %></h3>
+        <div class="tag-price">Rp <%= p.price.toLocaleString('id-ID') %></div>
+      </a>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <div class="section-head"><h2>Ulasan Pembeli</h2></div>
+  <% if (reviews.length === 0) { %>
+    <p class="muted" style="color:var(--ink-soft);">Jadilah yang pertama memberi ulasan untuk tanaman ini.</p>
+  <% } else { %>
+    <div>
+      <% reviews.forEach(r => { %>
+        <div class="review-item">
+          <div class="review-head">
+            <strong style="color:var(--ink);"><%= r.user_name %></strong>
+            <span><%= new Date(r.created_at).toLocaleDateString('id-ID') %></span>
+          </div>
+          <div class="stars">
+            <%= '★'.repeat(r.rating) %><span style="color:var(--line);"><%= '★'.repeat(5-r.rating) %></span>
+          </div>
+          <% if (r.comment) { %><p style="margin-top:6px;"><%= r.comment %></p><% } %>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <% if (currentUser) { %>
+  <div class="review-form">
+    <h3><%= myReview ? 'Perbarui Ulasan Anda' : 'Tulis Ulasan' %></h3>
+    <form action="/produk/<%= product.slug %>/ulasan" method="POST">
+      <div class="star-select">
+        <% for (let i=5; i>=1; i--) { %>
+          <input type="radio" id="star<%= i %>" name="rating" value="<%= i %>" <%= (myReview && myReview.rating===i) ? 'checked' : (!myReview && i===5 ? 'checked':'') %>>
+          <label for="star<%= i %>">★</label>
+        <% } %>
+      </div>
+      <div class="form-group">
+        <textarea name="comment" placeholder="Bagaimana pengalaman Anda dengan tanaman ini?"><%= myReview ? myReview.comment : '' %></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit"><%= myReview ? 'Perbarui Ulasan' : 'Kirim Ulasan' %></button>
+    </form>
+  </div>
+  <% } else { %>
+    <p class="muted" style="color:var(--ink-soft);"><a href="/login" style="text-decoration:underline;">Masuk</a> untuk menulis ulasan.</p>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

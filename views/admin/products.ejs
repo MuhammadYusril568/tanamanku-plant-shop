@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/header') %>
+
+<div class="container section">
+  <div class="admin-layout">
+    <%- include('_sidebar', { active: 'produk' }) %>
+    <div>
+      <div class="section-head">
+        <h2>Kelola Produk</h2>
+        <a href="/admin/produk/baru" class="btn btn-primary btn-sm">+ Tambah Produk</a>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th></th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th></th></tr></thead>
+          <tbody>
+            <% products.forEach(p => {
+              const cat = categories.find(c => c.id === p.category_id);
+            %>
+            <tr>
+              <td style="font-size:1.4rem;"><%= p.emoji %></td>
+              <td><%= p.name %></td>
+              <td><%= cat ? cat.name : '-' %></td>
+              <td>Rp <%= p.price.toLocaleString('id-ID') %></td>
+              <td><%= p.stock %></td>
+              <td>
+                <div class="action-row">
+                  <a class="btn btn-outline btn-sm" href="/admin/produk/<%= p.id %>/edit">Edit</a>
+                  <form action="/admin/produk/<%= p.id %>/hapus" method="POST" onsubmit="return confirm('Hapus produk ini?');">
+                    <button class="btn btn-danger btn-sm" type="submit">Hapus</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+</body>
+</html>

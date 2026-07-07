@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <span class="hero-eyebrow">Toko Tanaman Online</span>
+      <h1>Bawa pulang<br>kehijauan rumah Anda.</h1>
+      <p class="lead">Koleksi tanaman hias, kaktus, herbal dapur, dan buah dalam pot — dirawat dari bibit terbaik, dikirim dengan hati-hati.</p>
+      <div class="hero-actions">
+        <a href="#katalog" class="btn btn-primary">Lihat Katalog</a>
+        <a href="/register" class="btn btn-outline" style="color:#EFE9D4;border-color:#EFE9D4;">Buat Akun</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 300 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="vine-path" d="M150 310 C 140 250, 170 230, 150 190 C 130 150, 170 130, 150 90 C 135 60, 160 40, 150 10"
+          stroke="#7C9473" stroke-width="5" stroke-linecap="round"/>
+        <g class="vine-leaf" style="animation-delay:.6s">
+          <ellipse cx="112" cy="230" rx="26" ry="14" fill="#D9A441" transform="rotate(-30 112 230)"/>
+        </g>
+        <g class="vine-leaf" style="animation-delay:1s">
+          <ellipse cx="190" cy="170" rx="28" ry="15" fill="#EFE9D4" transform="rotate(20 190 170)"/>
+        </g>
+        <g class="vine-leaf" style="animation-delay:1.4s">
+          <ellipse cx="115" cy="110" rx="24" ry="13" fill="#B5562E" transform="rotate(-25 115 110)"/>
+        </g>
+        <g class="vine-leaf" style="animation-delay:1.8s">
+          <ellipse cx="185" cy="55" rx="26" ry="14" fill="#D9A441" transform="rotate(20 185 55)"/>
+        </g>
+        <g class="vine-leaf" style="animation-delay:2.1s">
+          <circle cx="150" cy="10" r="10" fill="#EFE9D4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="container section" id="katalog">
+  <div class="section-head">
+    <h2>Katalog Tanaman</h2>
+    <span class="muted"><%= products.length %> produk ditemukan</span>
+  </div>
+
+  <div class="chip-row">
+    <a class="chip <%= !filters.category ? 'active' : '' %>" href="/">🌐 Semua</a>
+    <% categories.forEach(c => { %>
+      <a class="chip <%= filters.category === c.id ? 'active' : '' %>" href="/?category=<%= c.id %>"><%= c.icon %> <%= c.name %></a>
+    <% }) %>
+  </div>
+
+  <form class="filter-bar" method="GET" action="/">
+    <% if (filters.category) { %><input type="hidden" name="category" value="<%= filters.category %>"><% } %>
+    <div class="field" style="flex:2; min-width:200px;">
+      <label for="q">Cari tanaman</label>
+      <input type="text" id="q" name="q" placeholder="cth: monstera, kaktus..." value="<%= filters.q %>">
+    </div>
+    <div class="field">
+      <label for="min_price">Harga min</label>
+      <input type="number" id="min_price" name="min_price" placeholder="0" value="<%= filters.min_price %>">
+    </div>
+    <div class="field">
+      <label for="max_price">Harga maks</label>
+      <input type="number" id="max_price" name="max_price" placeholder="500000" value="<%= filters.max_price %>">
+    </div>
+    <div class="field">
+      <label for="sort">Urutkan</label>
+      <select id="sort" name="sort">
+        <option value="" <%= filters.sort==='' ? 'selected':'' %>>Terbaru</option>
+        <option value="price_asc" <%= filters.sort==='price_asc' ? 'selected':'' %>>Harga Terendah</option>
+        <option value="price_desc" <%= filters.sort==='price_desc' ? 'selected':'' %>>Harga Tertinggi</option>
+        <option value="rating" <%= filters.sort==='rating' ? 'selected':'' %>>Rating Tertinggi</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Terapkan</button>
+  </form>
+
+  <% if (products.length === 0) { %>
+    <div class="empty-state">
+      <h3>Tidak ada tanaman yang cocok</h3>
+      <p>Coba ubah kata kunci atau filter pencarian Anda.</p>
+      <a href="/" class="btn btn-outline">Reset Filter</a>
+    </div>
+  <% } else { %>
+    <div class="grid">
+      <% products.forEach(p => {
+        const cat = categories.find(c => c.id === p.category_id);
+      %>
+      <a class="tag-card" href="/produk/<%= p.slug %>" style="display:block;">
+        <div class="tag-hole"></div>
+        <div class="tag-emoji"><%= p.emoji %></div>
+        <div class="tag-cat"><%= cat ? cat.name : '' %></div>
+        <h3><%= p.name %></h3>
+        <div class="tag-price">Rp <%= p.price.toLocaleString('id-ID') %></div>
+        <div class="tag-rating">
+          <% if (p.review_count > 0) { %>
+            ★ <%= p.avg_rating.toFixed(1) %> <span class="count">(<%= p.review_count %>)</span>
+          <% } else { %>
+            <span class="count">Belum ada ulasan</span>
+          <% } %>
+        </div>
+        <div class="tag-stock <%= p.stock <= 5 ? 'low' : '' %>"><%= p.stock > 0 ? `Stok: ${p.stock}` : 'Stok habis' %></div>
+      </a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

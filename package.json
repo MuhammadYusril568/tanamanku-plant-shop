@@ -1,0 +1,22 @@
+{
+  "name": "tanamanku-plant-shop",
+  "version": "1.0.0",
+  "description": "Aplikasi jual tanaman online — UAS Pemrograman Web 2",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-flash": "^0.1.1",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "lodash-id": "^0.14.1",
+    "lowdb": "^1.0.0",
+    "uuid": "^14.0.1"
+  }
+}

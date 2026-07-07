@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<div class="container">
+  <div class="auth-wrap">
+    <div class="card-form">
+      <h2>🌿 Masuk</h2>
+      <p class="sub">Senang bertemu lagi. Yuk lanjut belanja.</p>
+      <form action="/login" method="POST">
+        <input type="hidden" name="redirect" value="<%= redirect %>">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autofocus>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+      </form>
+      <div class="form-foot">Belum punya akun? <a href="/register" style="text-decoration:underline;">Daftar di sini</a></div>
+      <div class="demo-box">
+        Akun demo — Admin: admin@tanamanku.id / admin123<br>
+        Akun demo — Pengguna: budi@example.com / user1234
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

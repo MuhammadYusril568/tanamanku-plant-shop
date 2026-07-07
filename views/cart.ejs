@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<div class="container section">
+  <div class="section-head"><h2>Keranjang Belanja</h2></div>
+
+  <% if (items.length === 0) { %>
+    <div class="empty-state">
+      <h3>Keranjang Anda kosong</h3>
+      <p>Yuk cari tanaman favorit Anda dulu.</p>
+      <a href="/" class="btn btn-primary">Belanja Sekarang</a>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="cart-table">
+        <thead><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody>
+          <% items.forEach(i => { %>
+          <tr>
+            <td>
+              <div class="cart-row-product">
+                <span class="cart-emoji"><%= i.product.emoji %></span>
+                <a href="/produk/<%= i.product.slug %>"><%= i.product.name %></a>
+              </div>
+            </td>
+            <td>Rp <%= i.product.price.toLocaleString('id-ID') %></td>
+            <td>
+              <form class="cart-qty-form" action="/keranjang/update/<%= i.id %>" method="POST">
+                <input type="number" name="qty" value="<%= i.qty %>" min="1" max="<%= i.product.stock %>">
+                <button class="btn btn-outline btn-sm" type="submit">Ubah</button>
+              </form>
+            </td>
+            <td>Rp <%= (i.product.price * i.qty).toLocaleString('id-ID') %></td>
+            <td>
+              <form action="/keranjang/hapus/<%= i.id %>" method="POST">
+                <button class="btn btn-danger btn-sm" type="submit">Hapus</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cart-summary">
+      <div class="row"><span>Subtotal</span><span>Rp <%= total.toLocaleString('id-ID') %></span></div>
+      <div class="row total"><span>Total</span><span>Rp <%= total.toLocaleString('id-ID') %></span></div>
+      <a href="/checkout" class="btn btn-primary btn-block" style="margin-top:16px;">Lanjut ke Checkout</a>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

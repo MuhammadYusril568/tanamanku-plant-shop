@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('../partials/head') %></head>
+<body>
+<%- include('../partials/header') %>
+
+<div class="container section">
+  <div class="admin-layout">
+    <%- include('_sidebar', { active: 'pesanan' }) %>
+    <div>
+      <div class="section-head"><h2>Kelola Pesanan</h2></div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>ID</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Tanggal</th><th></th></tr></thead>
+          <tbody>
+            <% orders.forEach(o => { %>
+            <tr>
+              <td>#<%= o.id.slice(0,8).toUpperCase() %></td>
+              <td><%= o.user ? o.user.name : '-' %></td>
+              <td>Rp <%= o.total.toLocaleString('id-ID') %></td>
+              <td>
+                <form action="/admin/pesanan/<%= o.id %>/status" method="POST" style="display:flex; gap:6px;">
+                  <select name="status" onchange="this.form.submit()">
+                    <% ['Menunggu Konfirmasi','Dikonfirmasi','Dikirim','Selesai','Dibatalkan'].forEach(s => { %>
+                      <option value="<%= s %>" <%= o.status===s ? 'selected':'' %>><%= s %></option>
+                    <% }) %>
+                  </select>
+                </form>
+              </td>
+              <td><%= new Date(o.created_at).toLocaleDateString('id-ID') %></td>
+              <td><a class="btn btn-outline btn-sm" href="/pesanan/<%= o.id %>">Detail</a></td>
+            </tr>
+            <% }) %>
+            <% if (orders.length === 0) { %><tr><td colspan="6" style="text-align:center;color:var(--ink-soft);">Belum ada pesanan.</td></tr><% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+</body>
+</html>

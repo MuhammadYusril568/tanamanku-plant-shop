@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<div class="container section">
+  <% const statusClass = { 'Menunggu Konfirmasi':'status-pending', 'Dikonfirmasi':'status-confirmed', 'Dikirim':'status-shipped', 'Selesai':'status-done', 'Dibatalkan':'status-cancel' }[order.status] || 'status-pending'; %>
+  <div class="section-head">
+    <h2>Pesanan #<%= order.id.slice(0,8).toUpperCase() %></h2>
+    <span class="status <%= statusClass %>"><%= order.status %></span>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap:32px;" class="checkout-grid">
+    <div class="table-wrap">
+      <table class="cart-table">
+        <thead><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          <% items.forEach(i => { %>
+          <tr>
+            <td><%= i.product_name %></td>
+            <td>Rp <%= i.price.toLocaleString('id-ID') %></td>
+            <td><%= i.qty %></td>
+            <td>Rp <%= (i.price*i.qty).toLocaleString('id-ID') %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <div class="cart-summary" style="margin:0; max-width:none;">
+      <h3 style="margin-bottom:14px;">Info Pengiriman</h3>
+      <p><strong><%= order.nama_penerima %></strong><br><%= order.telepon %><br><%= order.alamat %></p>
+      <p style="color:var(--ink-soft); font-size:.88rem;">Pembayaran: <%= order.metode_pembayaran %></p>
+      <div class="row total"><span>Total</span><span>Rp <%= order.total.toLocaleString('id-ID') %></span></div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>
